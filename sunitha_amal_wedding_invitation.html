@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunitha C & Amal C S | Wedding Invitation</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cormorant Garamond, Great Vibes & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            kasavu: {
+              ivory: '#FCF9F2',
+              cream: '#F5EFE1',
+              gold: '#C59B3B',
+              goldLight: '#E3C578',
+              goldDark: '#9A7422',
+              maroon: '#5C1624',
+              maroonDeep: '#3E0B15',
+              emerald: '#123B2B',
+              charcoal: '#2A231D'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          backgroundImage: {
+            'silk-texture': "radial-gradient(rgba(197, 155, 59, 0.08) 1px, transparent 0), radial-gradient(rgba(92, 22, 36, 0.04) 1px, #FCF9F2 0)",
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Kerala Kasavu Borders & Shimmer Animations */
+    body {
+      background-color: #FCF9F2;
+      background-image: radial-gradient(rgba(197, 155, 59, 0.12) 1px, transparent 0),
+                        radial-gradient(rgba(92, 22, 36, 0.04) 1px, #FCF9F2 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: #2A231D;
+      overflow-x: hidden;
+    }
+
+    /* Woven Kasavu Gold Strip Pattern */
+    .kasavu-border-top {
+      height: 14px;
+      background: repeating-linear-gradient(
+        90deg,
+        #C59B3B 0px,
+        #E3C578 6px,
+        #9A7422 12px,
+        #FCF9F2 12px,
+        #FCF9F2 15px,
+        #5C1624 15px,
+        #5C1624 18px,
+        #FCF9F2 18px,
+        #FCF9F2 21px
+      );
+      box-shadow: 0 2px 10px rgba(154, 116, 34, 0.25);
+    }
+
+    .kasavu-border-thin {
+      height: 6px;
+      background: linear-gradient(90deg, #9A7422, #E3C578, #C59B3B, #E3C578, #9A7422);
+    }
+
+    /* Gold Foil Text Gradient */
+    .gold-foil-text {
+      background: linear-gradient(135deg, #8F6818 0%, #D9B35A 35%, #9A7422 65%, #E5C87B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% auto;
+      animation: shimmerGold 5s linear infinite;
+    }
+
+    @keyframes shimmerGold {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* Gentle Floating Animation for Jasmine & Petals */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* Falling Petal Canvas */
+    #petalsCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    /* Curtain Splash Transition */
+    #welcomeSplash {
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #welcomeSplash.opened {
+      opacity: 0;
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    /* Ornate Arch Frame */
+    .temple-arch-card {
+      border-radius: 180px 180px 24px 24px;
+      border: 1.5px solid rgba(197, 155, 59, 0.45);
+      box-shadow: 0 20px 50px -15px rgba(92, 22, 36, 0.12), inset 0 0 0 6px #FCF9F2, inset 0 0 0 7px rgba(197, 155, 59, 0.3);
+    }
+
+    /* Reveal on Scroll */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-kasavu-gold/25 selection:text-kasavu-maroon">
+
+  <!-- Ambient Floating Marigold & Jasmine Petals -->
+  <canvas id="petalsCanvas"></canvas>
+
+  <!-- Interactive Welcome Seal / Curtain Overlay -->
+  <div id="welcomeSplash" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-kasavu-maroonDeep text-kasavu-ivory px-6 text-center">
+    <!-- Top Kasavu Trim -->
+    <div class="kasavu-border-top fixed top-0 left-0 right-0"></div>
+
+    <!-- Decorative Mandala Ring SVG -->
+    <div class="relative mb-6 flex items-center justify-center">
+      <svg class="w-40 h-40 sm:w-48 sm:h-48 text-kasavu-goldLight/30 animate-[spin_40s_linear_infinite]" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="92" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+        <circle cx="100" cy="100" r="80" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M100 8 L112 36 L142 26 L138 56 L168 62 L150 88 L174 108 L146 122 L158 150 L128 148 L124 178 L100 160 L76 178 L72 148 L42 150 L54 122 L26 108 L50 88 L32 62 L62 56 L58 26 L88 36 Z" stroke="currentColor" stroke-width="1"/>
+      </svg>
+      <!-- Auspicious Lotus & Lamp Center Emblem -->
+      <div class="absolute inset-0 flex flex-col items-center justify-center">
+        <span class="font-serif text-xs tracking-[0.35em] uppercase text-kasavu-goldLight mb-1">ശുഭം</span>
+        <svg class="w-14 h-14 text-kasavu-goldLight" viewBox="0 0 64 64" fill="none">
+          <!-- Stylized Kerala Nilavilakku / Lotus Motif -->
+          <path d="M32 10C35 17 38 22 32 28C26 22 29 17 32 10Z" fill="#E3C578"/>
+          <path d="M22 32C25 27 30 26 32 30C34 26 39 27 42 32C38 35 35 36 32 36C29 36 26 35 22 32Z" stroke="#E3C578" stroke-width="1.8" fill="rgba(227,197,120,0.2)"/>
+          <path d="M14 36C19 31 25 32 28 36C24 40 18 40 14 36Z" stroke="#E3C578" stroke-width="1.5"/>
+          <path d="M50 36C45 31 39 32 36 36C40 40 46 40 50 36Z" stroke="#E3C578" stroke-width="1.5"/>
+          <path d="M24 44H40M28 44L26 52H38L36 44" stroke="#E3C578" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <p class="font-serif italic text-kasavu-goldLight/90 text-lg sm:text-xl tracking-wide mb-2">
+      With the blessings of the Almighty & our beloved elders
+    </p>
+    <h1 class="font-serif text-4xl sm:text-6xl font-semibold tracking-wide text-kasavu-ivory mb-2">
+      Sunitha C <span class="font-script text-kasavu-goldLight text-4xl sm:text-5xl mx-1">&amp;</span> Amal C S
+    </h1>
+    <p class="text-xs sm:text-sm uppercase tracking-[0.28em] text-kasavu-goldLight/80 mb-8">
+      15 March 2027 • Kerala Wedding
+    </p>
+
+    <button id="openInviteBtn" class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-kasavu-goldDark via-kasavu-gold to-kasavu-goldDark text-kasavu-maroonDeep font-semibold tracking-wider uppercase text-xs sm:text-sm shadow-[0_0_30px_rgba(227,197,120,0.45)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
+      <span>Open Wedding Invitation</span>
+      <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+      </svg>
+    </button>
+
+    <div class="kasavu-border-top fixed bottom-0 left-0 right-0"></div>
+  </div>
+
+  <!-- Top Fixed Kasavu Border -->
+  <div class="kasavu-border-top sticky top-0 z-40"></div>
+
+  <!-- Floating Quick Navigation Bar -->
+  <nav class="sticky top-[14px] z-30 bg-kasavu-ivory/90 backdrop-blur-md border-b border-kasavu-gold/20 px-4 py-2.5">
+    <div class="max-w-3xl mx-auto flex items-center justify-between text-xs sm:text-sm">
+      <a href="#hero" class="font-serif font-bold text-base sm:text-lg text-kasavu-maroon tracking-wide">
+        S <span class="text-kasavu-gold">&amp;</span> A
+      </a>
+      <div class="flex items-center gap-4 sm:gap-7 font-medium text-kasavu-charcoal/80">
+        <a href="#invitation" class="hover:text-kasavu-maroon transition-colors">Invitation</a>
+        <a href="#events" class="hover:text-kasavu-maroon transition-colors">Events</a>
+        <a href="#rsvp" class="hover:text-kasavu-maroon transition-colors">RSVP</a>
+      </div>
+      <button onclick="shareInvitation()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-kasavu-maroon text-kasavu-ivory text-xs font-medium hover:bg-kasavu-maroonDeep transition-colors shadow-sm cursor-pointer">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+        </svg>
+        <span>Share</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-20 space-y-16 sm:space-y-24">
+
+    <!-- HERO SECTION: Temple Arch & Couple Title -->
+    <section id="hero" class="relative pt-2">
+      <!-- Hanging Jasmine Garland SVG Accent -->
+      <div class="flex justify-center -mb-6 relative z-10 pointer-events-none">
+        <svg class="w-64 sm:w-80 h-16 text-kasavu-gold" viewBox="0 0 320 64" fill="none">
+          <path d="M10 4 Q160 58 310 4" stroke="#C59B3B" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <path d="M40 4 Q160 44 280 4" stroke="#123B2B" stroke-width="1.2" opacity="0.6"/>
+          <!-- Jasmine Buds -->
+          <circle cx="80" cy="28" r="4" fill="#FFFDF9" stroke="#C59B3B" stroke-width="1.2"/>
+          <circle cx="120" cy="37" r="4.5" fill="#FFFDF9" stroke="#C59B3B" stroke-width="1.2"/>
+          <circle cx="160" cy="41" r="5.5" fill="#5C1624" stroke="#E3C578" stroke-width="1.5"/>
+          <circle cx="200" cy="37" r="4.5" fill="#FFFDF9" stroke="#C59B3B" stroke-width="1.2"/>
+          <circle cx="240" cy="28" r="4" fill="#FFFDF9" stroke="#C59B3B" stroke-width="1.2"/>
+        </svg>
+      </div>
+
+      <div class="temple-arch-card bg-gradient-to-b from-white/95 via-kasavu-ivory to-kasavu-cream/90 px-6 sm:px-12 pt-14 pb-12 text-center relative overflow-hidden">
+        
+        <!-- Subtle Corner Mandala Watermark -->
+        <svg class="w-40 h-40 text-kasavu-gold/10 absolute -bottom-10 -left-10 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+          <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <svg class="w-40 h-40 text-kasavu-gold/10 absolute -bottom-10 -right-10 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+          <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+
+        <!-- Auspicious Header -->
+        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-kasavu-gold/10 border border-kasavu-gold/30 text-kasavu-maroon text-xs tracking-[0.22em] uppercase font-medium mb-6">
+          <span>॥ ശ്രീ ഗണേശായ നമഃ ॥</span>
+        </div>
+
+        <p class="font-serif italic text-lg sm:text-xl text-kasavu-charcoal/80 max-w-md mx-auto mb-6">
+          Together with their joyful families, we cordially invite you to grace the auspicious wedding ceremony of
+        </p>
+
+        <!-- Couple Names -->
+        <div class="my-6 space-y-1">
+          <h1 class="font-serif text-5xl sm:text-7xl font-bold tracking-tight gold-foil-text leading-tight">
+            Sunitha C
+          </h1>
+          <div class="flex items-center justify-center gap-4 my-2">
+            <span class="h-[1px] w-12 sm:w-20 bg-gradient-to-r from-transparent to-kasavu-gold"></span>
+            <span class="font-script text-3xl sm:text-4xl text-kasavu-maroon">&amp;</span>
+            <span class="h-[1px] w-12 sm:w-20 bg-gradient-to-l from-transparent to-kasavu-gold"></span>
+          </div>
+          <h1 class="font-serif text-5xl sm:text-7xl font-bold tracking-tight gold-foil-text leading-tight">
+            Amal C S
+          </h1>
+        </div>
+
+        <!-- Ornamental Lotus Divider -->
+        <div class="flex items-center justify-center my-7">
+          <svg class="w-56 h-8 text-kasavu-gold" viewBox="0 0 240 32" fill="none">
+            <path d="M10 16H95M145 16H230" stroke="currentColor" stroke-width="1" stroke-opacity="0.6"/>
+            <path d="M120 6C123 11 125 14 120 19C115 14 117 11 120 6Z" fill="#5C1624"/>
+            <path d="M111 21C114 17 118 17 120 20C122 17 126 17 129 21C126 24 123 25 120 25C117 25 114 24 111 21Z" stroke="#C59B3B" stroke-width="1.3"/>
+          </svg>
+        </div>
+
+        <!-- Save The Date Pill -->
+        <div class="inline-block rounded-2xl bg-kasavu-maroon text-kasavu-ivory px-7 py-4 shadow-lg border border-kasavu-gold/40">
+          <p class="text-[11px] uppercase tracking-[0.28em] text-kasavu-goldLight mb-1">Save The Date</p>
+          <p class="font-serif text-2xl sm:text-3xl font-semibold tracking-wide">
+            Monday, March 15, 2027
+          </p>
+          <p class="text-xs sm:text-sm text-kasavu-ivory/85 mt-1">
+            Muhurtham: 10:00 AM – 11:00 AM • Anugraha Kalyanamandapam, Olavakkode, Palakkad
+          </p>
+        </div>
+
+        <!-- Live Countdown Timer -->
+        <div class="mt-9 pt-7 border-t border-kasavu-gold/20">
+          <p class="text-xs uppercase tracking-[0.25em] text-kasavu-maroon/80 font-semibold mb-4">
+            Counting Down To The Sacred Muhurtham
+          </p>
+          <div id="countdownGrid" class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
+            <div class="rounded-2xl bg-white/90 border border-kasavu-gold/30 p-3 shadow-sm">
+              <span id="cd-days" class="block font-serif text-2xl sm:text-4xl font-bold text-kasavu-maroon">00</span>
+              <span class="text-[10px] sm:text-xs uppercase tracking-wider text-kasavu-charcoal/70">Days</span>
+            </div>
+            <div class="rounded-2xl bg-white/90 border border-kasavu-gold/30 p-3 shadow-sm">
+              <span id="cd-hours" class="block font-serif text-2xl sm:text-4xl font-bold text-kasavu-maroon">00</span>
+              <span class="text-[10px] sm:text-xs uppercase tracking-wider text-kasavu-charcoal/70">Hours</span>
+            </div>
+            <div class="rounded-2xl bg-white/90 border border-kasavu-gold/30 p-3 shadow-sm">
+              <span id="cd-mins" class="block font-serif text-2xl sm:text-4xl font-bold text-kasavu-maroon">00</span>
+              <span class="text-[10px] sm:text-xs uppercase tracking-wider text-kasavu-charcoal/70">Mins</span>
+            </div>
+            <div class="rounded-2xl bg-white/90 border border-kasavu-gold/30 p-3 shadow-sm">
+              <span id="cd-secs" class="block font-serif text-2xl sm:text-4xl font-bold text-kasavu-maroon">00</span>
+              <span class="text-[10px] sm:text-xs uppercase tracking-wider text-kasavu-charcoal/70">Secs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEDDING & RECEPTION EVENTS WITH AUDITORIUM DETAILS & MAPS -->
+    <section id="events" class="reveal-section space-y-8">
+      <div class="text-center max-w-xl mx-auto">
+        <span class="text-xs uppercase tracking-[0.28em] text-kasavu-maroon font-semibold">Sacred Celebrations</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-kasavu-maroon mt-1">
+          Wedding &amp; Reception
+        </h2>
+        <p class="font-serif italic text-base sm:text-lg text-kasavu-charcoal/75 mt-2">
+          Your presence and heartfelt blessings will make our joyous occasions truly complete
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Event 1: The Wedding Ceremony -->
+        <article class="rounded-3xl bg-white/95 border border-kasavu-gold/40 shadow-lg overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+          <div>
+            <div class="kasavu-border-thin"></div>
+            <div class="p-6 sm:p-7">
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3.5 py-1 rounded-full bg-kasavu-maroon/10 text-kasavu-maroon text-xs font-semibold uppercase tracking-wider">
+                  Muhurtham Ceremony
+                </span>
+                <span class="font-serif italic text-kasavu-goldDark text-sm font-semibold">Day 01</span>
+              </div>
+
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-kasavu-maroon mb-4">
+                The Wedding Ceremony
+              </h3>
+
+              <div class="space-y-3 text-sm text-kasavu-charcoal/85">
+                <!-- Date -->
+                <div class="flex items-start gap-3">
+                  <div class="w-8 h-8 rounded-xl bg-kasavu-gold/15 text-kasavu-maroon flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-kasavu-charcoal">Monday, March 15, 2027</p>
+                    <p class="text-xs text-kasavu-charcoal/65">Auspicious Wedding Day</p>
+                  </div>
+                </div>
+
+                <!-- Time -->
+                <div class="flex items-start gap-3">
+                  <div class="w-8 h-8 rounded-xl bg-kasavu-gold/15 text-kasavu-maroon flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-kasavu-charcoal">10:00 AM – 11:00 AM</p>
+                    <p class="text-xs text-kasavu-charcoal/65">Subha Muhurtham (Followed by Traditional Sadhya)</p>
+                  </div>
+                </div>
+
+                <!-- Auditorium Venue -->
+                <div class="flex items-start gap-3">
+                  <div class="w-8 h-8 rounded-xl bg-kasavu-gold/15 text-kasavu-maroon flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-kasavu-charcoal">Anugraha Kalyanamandapam</p>
+                    <p class="text-xs text-kasavu-charcoal/70 leading-relaxed">
+                      Olavakkode, Palakkad, Kerala
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Embedded Map Preview -->
+              <div class="mt-5 rounded-2xl overflow-hidden border border-kasavu-gold/35 bg-kasavu-cream/60 shadow-inner">
+                <iframe
+                  title="Anugraha Kalyanamandapam, Olavakkode, Palakkad Map"
+                  src="https://maps.google.com/maps?q=Anugraha+Kalyanamandapam+Olavakkode+Palakkad&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  class="w-full h-40 border-0"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="px-6 sm:px-7 pb-6 pt-2 flex flex-col sm:flex-row gap-2.5">
+            <a href="https://maps.app.goo.gl/6jqjmwfGSCtiTXCi8?g_st=ic" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-kasavu-maroon text-kasavu-ivory text-xs font-semibold tracking-wide hover:bg-kasavu-maroonDeep transition-colors shadow-sm">
+              <svg class="w-4 h-4 text-kasavu-goldLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+              </svg>
+              <span>Open Google Maps</span>
+            </a>
+            <button type="button" onclick="downloadICS('wedding')" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl border border-kasavu-gold/50 bg-kasavu-cream/70 text-kasavu-maroon text-xs font-semibold hover:bg-kasavu-gold/15 transition-colors cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Save Date</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Event 2: The Wedding Reception -->
+        <article class="rounded-3xl bg-white/95 border border-kasavu-gold/40 shadow-lg overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+          <div>
+            <div class="kasavu-border-thin"></div>
+            <div class="p-6 sm:p-7">
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3.5 py-1 rounded-full bg-kasavu-emerald/10 text-kasavu-emerald text-xs font-semibold uppercase tracking-wider">
+                  Evening Celebration
+                </span>
+                <span class="font-serif italic text-kasavu-goldDark text-sm font-semibold">Day 02</span>
+              </div>
+
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-kasavu-emerald mb-4">
+                The Wedding Reception
+              </h3>
+
+              <div class="space-y-3 text-sm text-kasavu-charcoal/85">
+                <!-- Date -->
+                <div class="flex items-start gap-3">
+                  <div class="w-8 h-8 rounded-xl bg-kasavu-emerald/10 text-kasavu-emerald flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-kasavu-charcoal">Saturday, March 20, 2027</p>
+                    <p class="text-xs text-kasavu-charcoal/65">Evening Dinner &amp; Fellowship</p>
+                  </div>
+                </div>
+
+                <!-- Time -->
+                <div class="flex items-start gap-3">
+                  <div class="w-8 h-8 rounded-xl bg-kasavu-emerald/10 text-kasavu-emerald flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-kasavu-charcoal">4:00 PM – 8:00 PM</p>
+                    <p class="text-xs text-kasavu-charcoal/65">Reception &amp; Celebratory Feast</p>
+                  </div>
+                </div>
+
+                <!-- Auditorium Venue -->
+                <div class="flex items-start gap-3">
+                  <div class="w-8 h-8 rounded-xl bg-kasavu-emerald/10 text-kasavu-emerald flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-kasavu-charcoal">K S Auditorium</p>
+                    <p class="text-xs text-kasavu-charcoal/70 leading-relaxed">
+                      Parassala, Thiruvananthapuram, Kerala
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Embedded Map Preview -->
+              <div class="mt-5 rounded-2xl overflow-hidden border border-kasavu-gold/35 bg-kasavu-cream/60 shadow-inner">
+                <iframe
+                  title="K S Auditorium, Parassala, Thiruvananthapuram Map"
+                  src="https://maps.google.com/maps?q=K+S+Auditorium+Parassala+Thiruvananthapuram&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  class="w-full h-40 border-0"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="px-6 sm:px-7 pb-6 pt-2 flex flex-col sm:flex-row gap-2.5">
+            <a href="https://maps.app.goo.gl/LTpjD9ARXBhad5Ny7?g_st=ic" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-kasavu-emerald text-kasavu-ivory text-xs font-semibold tracking-wide hover:opacity-95 transition-opacity shadow-sm">
+              <svg class="w-4 h-4 text-kasavu-goldLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+              </svg>
+              <span>Open Google Maps</span>
+            </a>
+            <button type="button" onclick="downloadICS('reception')" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl border border-kasavu-gold/50 bg-kasavu-cream/70 text-kasavu-emerald text-xs font-semibold hover:bg-kasavu-gold/15 transition-colors cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Save Date</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- RSVP SECTION -->
+    <section id="rsvp" class="reveal-section rounded-3xl bg-white/90 border border-kasavu-gold/35 p-6 sm:p-10 shadow-md">
+      <div class="text-center max-w-lg mx-auto mb-8">
+        <span class="text-xs uppercase tracking-[0.25em] text-kasavu-maroon font-semibold">Kindly Respond</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-kasavu-maroon mt-1">
+          RSVP
+        </h2>
+        <p class="text-sm text-kasavu-charcoal/75 mt-2">
+          Let us know which celebration you will grace so we can welcome you warmly.
+        </p>
+      </div>
+
+      <!-- RSVP Form -->
+      <form id="rsvpForm" class="max-w-xl mx-auto space-y-4 bg-kasavu-cream/70 p-5 sm:p-7 rounded-2xl border border-kasavu-gold/25">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="guestName" class="block text-xs font-semibold uppercase tracking-wider text-kasavu-charcoal/80 mb-1.5">Your Name *</label>
+            <input type="text" id="guestName" required placeholder="e.g., Arjun & Family" class="w-full px-4 py-2.5 rounded-xl bg-white border border-kasavu-gold/35 text-sm focus:outline-none focus:ring-2 focus:ring-kasavu-gold" />
+          </div>
+          <div>
+            <label for="guestCount" class="block text-xs font-semibold uppercase tracking-wider text-kasavu-charcoal/80 mb-1.5">Number of Guests</label>
+            <select id="guestCount" class="w-full px-4 py-2.5 rounded-xl bg-white border border-kasavu-gold/35 text-sm focus:outline-none focus:ring-2 focus:ring-kasavu-gold">
+              <option value="1 Guest">1 Guest</option>
+              <option value="2 Guests" selected>2 Guests</option>
+              <option value="3 Guests">3 Guests</option>
+              <option value="4 Guests">4 Guests</option>
+              <option value="5+ Family">5+ Family</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-kasavu-charcoal/80 mb-1.5">Events Attending *</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="attendingEvent" value="Both Wedding & Reception" checked class="peer sr-only" />
+              <div class="text-center py-2.5 px-3 rounded-xl bg-white border border-kasavu-gold/35 text-xs font-medium peer-checked:bg-kasavu-maroon peer-checked:text-white peer-checked:border-kasavu-maroon transition-all">
+                Both Events
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="attendingEvent" value="Wedding (Mar 15)" class="peer sr-only" />
+              <div class="text-center py-2.5 px-3 rounded-xl bg-white border border-kasavu-gold/35 text-xs font-medium peer-checked:bg-kasavu-maroon peer-checked:text-white peer-checked:border-kasavu-maroon transition-all">
+                Wedding (Mar 15)
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="attendingEvent" value="Reception (Mar 20)" class="peer sr-only" />
+              <div class="text-center py-2.5 px-3 rounded-xl bg-white border border-kasavu-gold/35 text-xs font-medium peer-checked:bg-kasavu-emerald peer-checked:text-white peer-checked:border-kasavu-emerald transition-all">
+                Reception (Mar 20)
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label for="guestNote" class="block text-xs font-semibold uppercase tracking-wider text-kasavu-charcoal/80 mb-1.5">Additional Note (Optional)</label>
+          <textarea id="guestNote" rows="2" placeholder="Any dietary preferences or arrival notes..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-kasavu-gold/35 text-sm focus:outline-none focus:ring-2 focus:ring-kasavu-gold"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-kasavu-maroonDeep via-kasavu-maroon to-kasavu-maroonDeep text-kasavu-ivory font-semibold text-sm tracking-wide shadow-md hover:opacity-95 active:scale-[0.99] transition-all cursor-pointer">
+          Confirm Attendance
+        </button>
+      </form>
+
+      <!-- RSVP Confirmation Banner (Displayed upon submission) -->
+      <div id="rsvpConfirmation" class="hidden max-w-xl mx-auto mt-5 rounded-2xl bg-kasavu-emerald/10 border border-kasavu-emerald/30 p-4 text-center">
+        <p id="rsvpConfirmationText" class="font-serif text-lg font-semibold text-kasavu-emerald"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-kasavu-maroonDeep text-kasavu-ivory/90 text-center pt-12 pb-10 px-4 relative">
+    <div class="kasavu-border-top absolute top-0 left-0 right-0"></div>
+    <p class="font-script text-4xl sm:text-5xl text-kasavu-goldLight mb-2">Sunitha &amp; Amal</p>
+    <p class="font-serif text-base sm:text-lg tracking-wide text-kasavu-ivory/80">
+      15 March 2027 • Anugraha Kalyanamandapam, Olavakkode, Palakkad
+    </p>
+    <p class="font-serif text-sm text-kasavu-ivory/70 mt-1">
+      Reception: 20 March 2027 • K S Auditorium, Parassala, Thiruvananthapuram
+    </p>
+    <div class="mt-6">
+      <button onclick="shareInvitation()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-kasavu-gold/50 text-kasavu-goldLight text-xs uppercase tracking-widest hover:bg-kasavu-gold/15 transition-colors cursor-pointer">
+        <span>Copy &amp; Share Invitation Link</span>
+      </button>
+    </div>
+    <p class="text-[11px] text-kasavu-ivory/45 mt-8 tracking-wider uppercase">
+      With Love &amp; Warmth • Families of Sunitha C &amp; Amal C S
+    </p>
+  </footer>
+
+  <!-- Custom Toast Notification Banner (No alert() used) -->
+  <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-kasavu-maroonDeep text-kasavu-ivory text-xs sm:text-sm font-medium shadow-2xl border border-kasavu-gold/50 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-kasavu-goldLight animate-ping"></span>
+    <span id="toastMessage">Invitation details copied!</span>
+  </div>
+
+  <script>
+    // 1. Welcome Splash Curtain Interaction
+    const welcomeSplash = document.getElementById('welcomeSplash');
+    const openInviteBtn = document.getElementById('openInviteBtn');
+
+    openInviteBtn.addEventListener('click', () => {
+      welcomeSplash.classList.add('opened');
+      setTimeout(() => {
+        welcomeSplash.style.display = 'none';
+      }, 950);
+    });
+
+    // 2. Toast Helper Function
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3400);
+    }
+
+    // 3. Live Countdown Timer to March 15, 2027, 10:00 AM IST (+05:30)
+    const targetWeddingDate = new Date('2027-03-15T10:00:00+05:30').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetWeddingDate - now;
+
+      if (distance <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 4. Downloadable .ICS Calendar Generator for Wedding & Reception
+    function downloadICS(eventType) {
+      let title, startUTC, endUTC, location, description, url, filename;
+
+      if (eventType === 'wedding') {
+        // March 15, 2027 10:00 AM - 11:00 AM IST => 04:30 - 05:30 UTC
+        title = 'Wedding of Sunitha C & Amal C S';
+        startUTC = '20270315T043000Z';
+        endUTC = '20270315T053000Z';
+        url = 'https://maps.app.goo.gl/6jqjmwfGSCtiTXCi8?g_st=ic';
+        location = 'Anugraha Kalyanamandapam, Olavakkode, Palakkad - https://maps.app.goo.gl/6jqjmwfGSCtiTXCi8?g_st=ic';
+        description = 'Auspicious Wedding Muhurtham of Sunitha C & Amal C S (10:00 AM to 11:00 AM IST) at Anugraha Kalyanamandapam, Olavakkode, Palakkad. Directions: https://maps.app.goo.gl/6jqjmwfGSCtiTXCi8?g_st=ic';
+        filename = 'Sunitha_Amal_Wedding_March15_2027.ics';
+      } else {
+        // March 20, 2027 4:00 PM - 8:00 PM IST => 10:30 - 14:30 UTC
+        title = 'Wedding Reception: Sunitha C & Amal C S';
+        startUTC = '20270320T103000Z';
+        endUTC = '20270320T143000Z';
+        url = 'https://maps.app.goo.gl/LTpjD9ARXBhad5Ny7?g_st=ic';
+        location = 'K S Auditorium, Parassala, Thiruvananthapuram - https://maps.app.goo.gl/LTpjD9ARXBhad5Ny7?g_st=ic';
+        description = 'Wedding Reception of Sunitha C & Amal C S (4:00 PM to 8:00 PM IST) at K S Auditorium, Parassala, Thiruvananthapuram. Directions: https://maps.app.goo.gl/LTpjD9ARXBhad5Ny7?g_st=ic';
+        filename = 'Sunitha_Amal_Reception_March20_2027.ics';
+      }
+
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Sunitha & Amal Wedding//EN',
+        'BEGIN:VEVENT',
+        `DTSTART:${startUTC}`,
+        `DTEND:${endUTC}`,
+        `SUMMARY:${title}`,
+        `LOCATION:${location}`,
+        `URL:${url}`,
+        `DESCRIPTION:${description}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      showToast(`Calendar reminder downloaded for ${eventType === 'wedding' ? 'Wedding (Mar 15)' : 'Reception (Mar 20)'}!`);
+    }
+
+    // 5. Share Invitation Function (Uses document.execCommand('copy') fallback for iframe safety)
+    function shareInvitation() {
+      const shareText = `Wedding Invitation: Sunitha C & Amal C S\n\n• Wedding Muhurtham: Monday, March 15, 2027 (10:00 AM – 11:00 AM) at Anugraha Kalyanamandapam, Olavakkode, Palakkad\nMap: https://maps.app.goo.gl/6jqjmwfGSCtiTXCi8?g_st=ic\n\n• Reception: Saturday, March 20, 2027 (4:00 PM – 8:00 PM) at K S Auditorium, Parassala, Thiruvananthapuram\nMap: https://maps.app.goo.gl/LTpjD9ARXBhad5Ny7?g_st=ic\n\nWe warmly invite your presence and blessings!`;
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = shareText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Invitation details copied to clipboard for WhatsApp!');
+      } catch (err) {
+        showToast('Ready to share Sunitha & Amal’s Wedding Invitation!');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 6. Streamlined RSVP Attendance Confirmation Handler
+    const rsvpForm = document.getElementById('rsvpForm');
+    const rsvpConfirmation = document.getElementById('rsvpConfirmation');
+    const rsvpConfirmationText = document.getElementById('rsvpConfirmationText');
+
+    rsvpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('guestName').value.trim();
+      const count = document.getElementById('guestCount').value;
+      const eventChoice = document.querySelector('input[name="attendingEvent"]:checked').value;
+
+      if (!name) return;
+
+      rsvpConfirmationText.textContent = `Thank you, ${name}! Your RSVP (${count}) for ${eventChoice} has been confirmed.`;
+      rsvpConfirmation.classList.remove('hidden');
+
+      rsvpForm.reset();
+      showToast(`Thank you, ${name}! Your attendance is confirmed.`);
+    });
+
+    // 7. Scroll Reveal Observer
+    const revealSections = document.querySelectorAll('.reveal-section');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealSections.forEach(sec => observer.observe(sec));
+
+    // 8. Ambient Floating Jasmine & Marigold Petals Canvas
+    const canvas = document.getElementById('petalsCanvas');
+    const ctx = canvas.getContext('2d');
+    let petals = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const petalColors = [
+      'rgba(227, 197, 120, 0.45)', // Kasavu Gold
+      'rgba(255, 250, 240, 0.75)', // Jasmine White
+      'rgba(218, 145, 42, 0.32)'   // Marigold Saffron
+    ];
+
+    function initPetals() {
+      const count = window.innerWidth < 640 ? 18 : 30;
+      petals = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 5 + 3,
+        speedY: Math.random() * 0.6 + 0.25,
+        speedX: Math.random() * 0.5 - 0.25,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.02,
+        color: petalColors[Math.floor(Math.random() * petalColors.length)]
+      }));
+    }
+
+    function animatePetals() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      petals.forEach(p => {
+        p.y += p.speedY;
+        p.x += Math.sin(p.angle) * 0.4 + p.speedX;
+        p.angle += p.spin;
+
+        if (p.y > canvas.height + 10) {
+          p.y = -10;
+          p.x = Math.random() * canvas.width;
+        }
+        if (p.x > canvas.width + 10) p.x = -10;
+        if (p.x < -10) p.x = canvas.width + 10;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+      requestAnimationFrame(animatePetals);
+    }
+
+    window.addEventListener('load', () => {
+      initPetals();
+      animatePetals();
+    });
+  </script>
+</body>
+</html>
